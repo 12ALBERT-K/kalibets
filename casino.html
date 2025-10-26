@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casino - Betting Website</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Casino Game Styles */
+.casino-game {
+  margin: 30px auto;
+  max-width: 800px;
+  text-align: center;
+}
+.slot-machine, .dice-game, .card-game {
+  background-color: #111;
+  border: 2px solid #00A651;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+.slot-reel {
+  display: flex;
+  justify-content: center;
+  font-size: 50px;
+  margin: 20px 0;
+}
+button {
+  margin-top: 10px;
+}
+.cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.card {
+  font-size: 60px;
+  width: 120px;
+  height: 180px;
+  background-color: #111;
+  border: 3px solid #00A651;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s;
+}
+.card:hover {
+  transform: rotateY(180deg) scale(1.1);
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+    <h1>KaliBets</h1>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="sports.html">Sports</a></li>
+<li><a href="live.html">Live</a></li>
+<li><a href="promotions.html">Promotions</a></li>
+<li><a href="casino.html">Casino</a></li>
+<li><a href="responsible.html">Responsible Gaming</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="container casino-game">
+<h1>Casino Games</h1>
+
+<!-- Slot Machine -->
+<div class="slot-machine">
+<h2>🎰 Slot Machine</h2>
+<div class="slot-reel" id="slotReel">🍒 🍋 🍉</div>
+<button onclick="spinSlot()">Spin!</button>
+<p id="slotResult"></p>
+</div>
+
+<!-- Dice Game -->
+<div class="dice-game">
+<h2>🎲 Dice Roll</h2>
+<div id="diceRoll" style="font-size:60px;">🎲</div>
+<button onclick="rollDice()">Roll Dice</button>
+<p id="diceResult"></p>
+</div>
+
+<!-- Card Pick Game -->
+<div class="card-game">
+<h2>🂡 Pick a Card</h2>
+<div class="cards">
+<div class="card" onclick="pickCard(this)">🂡</div>
+<div class="card" onclick="pickCard(this)">🂱</div>
+<div class="card" onclick="pickCard(this)">🃁</div>
+</div>
+<p id="cardResult"></p>
+</div>
+</div>
+
+<footer>
+&copy; 2025 Betting Website. All rights reserved. | License #12345
+</footer>
+
+<script>
+// Slot Machine Logic
+function spinSlot() {
+  const symbols = ["🍒", "🍋", "🍉", "⭐", "🔔"];
+  let reel = "";
+  for (let i = 0; i < 3; i++) {
+    reel += symbols[Math.floor(Math.random() * symbols.length)] + " ";
+  }
+  document.getElementById("slotReel").textContent = reel;
+  const resultText = reel.split(" ").filter(s => s).every((v, i, a) => v === a[0])
+    ? "🎉 You Win!"
+    : "Try Again!";
+  document.getElementById("slotResult").textContent = resultText;
+}
+
+// Dice Roll Logic
+function rollDice() {
+  const dice = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+  const roll = dice[Math.floor(Math.random() * dice.length)];
+  document.getElementById("diceRoll").textContent = roll;
+  document.getElementById("diceResult").textContent = "You rolled a " + roll;
+}
+
+// Card Pick Logic
+function pickCard(card) {
+  const cards = ["🂡", "🂱", "🃁"];
+  const randomCard = cards[Math.floor(Math.random() * cards.length)];
+  if(card.textContent === randomCard) {
+    document.getElementById("cardResult").textContent = "🎉 You picked correctly!";
+  } else {
+    document.getElementById("cardResult").textContent = "❌ Wrong pick! Try again.";
+  }
+}
+</script>
+</body>
+</html>
